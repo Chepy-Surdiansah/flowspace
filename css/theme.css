@@ -1,0 +1,37 @@
+:root {
+  --bg: #f7f8fc;
+  --surface: #ffffff;
+  --surface-2: #f1f3f8;
+  --text: #151823;
+  --muted: #687080;
+  --border: #e4e7ef;
+  --primary: #5b5cf0;
+  --primary-hover: #4849d7;
+  --primary-soft: #ececff;
+  --shadow: 0 18px 45px rgba(28, 31, 54, .09);
+}
+html.dark {
+  --bg: #0d1017;
+  --surface: #151923;
+  --surface-2: #1c212d;
+  --text: #f2f4f8;
+  --muted: #9da5b5;
+  --border: #2a3140;
+  --primary: #7778ff;
+  --primary-hover: #8a8bff;
+  --primary-soft: #252650;
+  --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+}
+html.dark .hero-card,
+html.dark .auth-brand-panel,
+html.dark .cta-card { background: linear-gradient(135deg, #171b29, #202546); }
+html.dark .btn-secondary { background: var(--surface-2); color: var(--text); }
+html.dark input, html.dark .demo-box { background: var(--surface-2); }
+html.dark select, html.dark textarea { background: var(--surface-2); }
+html.dark .btn-danger { background: #3a1d22; color: #ff8f8f; border-color: #5a2a31; }
+html.dark .badge.success { color: #6fdba5; background: #16372a; }
+html.dark .badge.warning { color: #f0c27a; background: #3b2e14; }
+html.dark .badge.info { color: #9cc0ff; background: #1b2a47; }
+html.dark .badge.danger { color: #ff9a9a; background: #3d1c20; }
+html.dark .badge.neutral { color: #b4bccb; background: #262c3a; }
+html.dark .hero-visual img { box-shadow: 0 20px 60px rgba(0, 0, 0, .4); }

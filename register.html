@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar akun FlowSpace"><title>Daftar — FlowSpace</title>
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-brand-panel">
+      <a class="brand" href="/index.html">
+        <span class="brand-icon"><img src="/assets/images/flowspace-logo.svg" alt="FlowSpace"></span>
+        <span>FlowSpace</span>
+      </a>
+      <div class="auth-promo">
+        <span class="eyebrow">BERGABUNG</span>
+        <h1>Mulai atur aktivitas Anda.</h1>
+        <p>Buat akun User untuk mengelola aktivitas pribadi. Akun Admin hanya dapat dibuat dengan kode undangan dari admin yang sudah ada.</p>
+      </div>
+    </section>
+    <section class="auth-form-panel">
+      <button type="button" class="icon-btn auth-theme-toggle" data-theme-toggle aria-label="Ganti tema terang/gelap">☾</button>
+      <div class="auth-box">
+        <a class="back-link" href="/login.html">← Kembali ke login</a>
+        <div class="section-heading"><span class="eyebrow">DAFTAR</span><h2>Buat akun baru</h2><p>Pilih jenis akun yang ingin dibuat.</p></div>
+        <div class="role-tabs" data-role-tabs>
+          <button type="button" class="role-tab active" data-role="user">Akun User</button>
+          <button type="button" class="role-tab" data-role="admin">Akun Admin</button>
+        </div>
+        <form id="register-form" novalidate>
+          <label for="reg-name">Nama lengkap</label>
+          <input id="reg-name" type="text" placeholder="Nama Anda" autocomplete="name" maxlength="80">
+          <small class="form-error" data-error-for="name"></small>
+
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" placeholder="nama@example.com" autocomplete="email">
+          <small class="form-error" data-error-for="email"></small>
+
+          <label for="reg-password">Password</label>
+          <div class="password-wrap"><input id="reg-password" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password"><button type="button" class="password-toggle" data-password-toggle aria-label="Tampilkan password">👁</button></div>
+          <small class="form-error" data-error-for="password"></small>
+
+          <label for="reg-confirm">Konfirmasi password</label>
+          <input id="reg-confirm" type="password" placeholder="Ulangi password" autocomplete="new-password">
+          <small class="form-error" data-error-for="confirm"></small>
+
+          <div id="admin-code-field" hidden>
+            <label for="reg-code">Kode undangan admin</label>
+            <input id="reg-code" type="text" placeholder="Contoh: A1B2C3D4E5F6" autocomplete="off" autocapitalize="characters" maxlength="32">
+            <small class="form-error" data-error-for="code"></small>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit" id="register-submit">Daftar</button>
+          <p class="login-message" id="register-message" aria-live="polite"></p>
+        </form>
+        <form id="otp-form" novalidate hidden>
+          <p class="muted">Masukkan kode OTP yang dikirim ke <strong id="otp-email"></strong>. Cek juga folder spam.</p>
+          <label for="otp-code">Kode OTP</label>
+          <input id="otp-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+          <button class="btn btn-primary btn-full" type="submit">Verifikasi akun</button>
+          <button class="btn btn-secondary btn-full" type="button" id="otp-resend">Kirim ulang kode</button>
+          <p class="login-message" id="otp-message" aria-live="polite"></p>
+        </form>
+        <p class="auth-switch">Sudah punya akun? <a href="/login.html">Login</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/register.ts"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FlowSpace membantu pengguna mengelola aktivitas dengan lebih mudah, cepat, dan terorganisir.">
+  <title>FlowSpace — Kelola Lebih Mudah</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        if (!sessionStorage.getItem("fs-splash")) { root.classList.add("has-splash"); sessionStorage.setItem("fs-splash", "1"); }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="splash" aria-hidden="true">
+    <img src="/assets/images/flowspace-logo.svg" alt="">
+    <span>FlowSpace</span>
+  </div>
+  <header class="site-header">
+    <nav class="container navbar">
+      <a class="brand" href="/index.html">
+        <span class="brand-icon">
+          <img src="/assets/images/flowspace-logo.svg" alt="FlowSpace">
+        </span>
+        <span>FlowSpace</span>
+      </a>
+      <button class="mobile-menu-btn" data-mobile-menu aria-label="Buka menu">☰</button>
+      <div class="nav-links" data-nav-links>
+        <a href="#home">Beranda</a>
+        <a href="#benefits">Manfaat</a>
+        <a href="#crew">Tim</a>
+        <a href="#contact">Kontak</a>
+        <a class="btn btn-primary" id="auth-nav-button" href="/login.html">Login</a>
+        <button class="icon-btn" data-theme-toggle aria-label="Ubah tema">☾</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">PINTAR • SEDERHANA • TERORGANISIR</span>
+          <h1>Kelola aktivitas Anda <span class="text-gradient">dengan lebih mudah.</span></h1>
+          <p class="hero-text">
+            FlowSpace adalah web aplikasi sederhana untuk membantu pengguna mengatur aktivitas,
+            melihat informasi penting, dan menjaga pekerjaan tetap terorganisir.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/login.html">Mulai Sekarang <span>→</span></a>
+            <a class="btn btn-secondary" href="#benefits">Pelajari Manfaat</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ Mudah digunakan</span>
+            <span>✓ Responsif</span>
+            <span>✓ Fitur User & Admin</span>
+          </div>
+        </div>
+        
+<div class="hero-visual">
+  <img
+    id="dashboard-preview"
+    src="/assets/images/flowspace-light-dashboard.png"
+    alt="Preview dashboard FlowSpace tema terang"
+  >
+</div>
+
+      </div>
+    </section>
+
+    <section class="section section-soft" id="benefits">
+      <div class="container">
+        <div class="section-heading center" data-reveal>
+          <span class="eyebrow">MANFAAT</span>
+          <h2>Dirancang untuk membuat pekerjaan lebih sederhana.</h2>
+          <p>Beberapa manfaat utama yang bisa dirasakan pengguna FlowSpace.</p>
+        </div>
+        <div class="card-grid four">
+          <article class="feature-card" data-reveal><div class="feature-icon">⚡</div><h3>Cepat</h3><p>Akses informasi penting dengan tampilan yang ringan dan mudah dipahami.</p></article>
+          <article class="feature-card" data-reveal><div class="feature-icon">🔒</div><h3>Terstruktur</h3><p>Pemisahan akses User dan Admin membantu pengelolaan sistem lebih teratur.</p></article>
+          <article class="feature-card" data-reveal><div class="feature-icon">📊</div><h3>Informatif</h3><p>Dashboard menyajikan ringkasan aktivitas dalam bentuk yang mudah dibaca.</p></article>
+          <article class="feature-card" data-reveal><div class="feature-icon">🎨</div><h3>Nyaman</h3><p>Pengguna dapat memilih tema terang atau gelap sesuai preferensi.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="crew">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="eyebrow">TIM KAMI</span>
+          <h2>Kenalan dengan tim kami.</h2>
+          <p>Tim kecil dengan peran yang saling melengkapi dalam membangun FlowSpace.</p>
+        </div>
+        <div class="crew-grid">
+          <article class="crew-card" data-reveal>
+            <div class="crew-avatar">
+              <img src="/assets/images/crew-1.jpg" alt="Andi Ramadhan, Frontend Developer">
+            </div>
+            <h3>Andi Ramadhan</h3>
+            <span>Frontend Developer</span>
+            <p>Membangun antarmuka dan pengalaman pengguna.</p>
+          </article>
+          <article class="crew-card" data-reveal>
+            <div class="crew-avatar">
+              <img src="/assets/images/crew-2.jpg" alt="Nadia Putri, UI/UX Designer">
+            </div>
+            <h3>Nadia Putri</h3>
+            <span>UI/UX Designer</span>
+            <p>Merancang visual dan alur penggunaan aplikasi.</p>
+          </article>
+          <article class="crew-card" data-reveal>
+            <div class="crew-avatar">
+              <img src="/assets/images/crew-3.jpg" alt="Raka Firmansyah, Backend Developer">
+            </div>
+            <h3>Raka Firmansyah</h3>
+            <span>Backend Developer</span>
+            <p>Mengelola logika aplikasi dan integrasi data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-card" data-reveal>
+        <div><h2>Mulai kelola aktivitas Anda.</h2><p>Masuk ke aplikasi dan coba dashboard FlowSpace.</p></div>
+        <a class="btn btn-light" href="/login.html">Login ke FlowSpace →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand footer-brand" href="/index.html">
+          <span class="brand-icon"><img src="/assets/images/flowspace-logo.svg" alt=""></span>
+          <span>FlowSpace</span>
+        </a>
+        <p>Platform sederhana untuk membantu aktivitas tetap terorganisir.</p>
+    </div>
+      <div><h4>Kontak</h4><a href="tel:+6281234567890">☎ +62 812-3456-7890</a><a href="mailto:hello@flowspace.com">✉ hello@flowspace.com</a></div>
+      <div><h4>Navigasi</h4><a href="#home">Beranda</a><a href="#benefits">Manfaat</a><a href="#crew">Tim</a></div>
+      <div><h4>Aplikasi</h4><a href="/login.html">Login</a><a href="/register.html">Daftar</a><a href="/settings.html">Pengaturan</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 FlowSpace. All rights reserved.</span></div>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login FlowSpace"><title>Login — FlowSpace</title>
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-brand-panel">
+      <a class="brand" href="/index.html">
+        <span class="brand-icon"><img src="/assets/images/flowspace-logo.svg" alt="FlowSpace"></span>
+        <span>FlowSpace</span>
+      </a>
+      <div class="auth-promo">
+        <span class="eyebrow">SELAMAT DATANG</span>
+        <h1>Semua aktivitas dalam satu ruang.</h1>
+        <p>Login sebagai User untuk mengelola aktivitas atau Admin untuk mengelola sistem.</p>
+      </div>
+    </section>
+    <section class="auth-form-panel">
+      <button type="button" class="icon-btn auth-theme-toggle" data-theme-toggle aria-label="Ganti tema terang/gelap">☾</button>
+      <div class="auth-box">
+        <a class="back-link" href="/index.html">← Kembali ke beranda</a>
+        <div class="section-heading"><span class="eyebrow">LOGIN</span><h2>Masuk ke akun</h2><p>Pilih role dan masukkan data akun.</p></div>
+        <div class="role-tabs" data-role-tabs>
+          <button class="role-tab active" data-role="user">User</button>
+          <button class="role-tab" data-role="admin">Admin</button>
+        </div>
+        <form id="login-form" novalidate>
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="user@example.com" autocomplete="email">
+          <small class="form-error" data-error-for="email"></small>
+          <label for="password">Password</label>
+          <div class="password-wrap"><input id="password" type="password" placeholder="••••••••" autocomplete="current-password"><button type="button" class="password-toggle" data-password-toggle>👁</button></div>
+          <small class="form-error" data-error-for="password"></small>
+          <label class="checkbox-row"><input id="remember" type="checkbox"> <span>Ingat saya</span></label>
+          <button class="btn btn-primary btn-full" type="submit">Login</button>
+          
+          <p class="login-message" id="login-message"></p>
+        </form>
+        <p class="auth-switch">Belum punya akun? <a href="/register.html">Daftar</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/auth.ts"></script>
+</body>
+</html>

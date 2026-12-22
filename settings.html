@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — FlowSpace</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+
+<body class="app-page">
+
+  <aside class="sidebar">
+    <a class="brand" href="/index.html">
+      <span class="brand-icon"><img src="/assets/images/flowspace-logo.svg" alt="FlowSpace"></span>
+        <span>FlowSpace</span>
+      </a>
+
+    <nav>
+      <div id="dashboard-nav"></div>
+      <a class="sidebar-link active" href="/settings.html">
+        ⚙ Pengaturan
+      </a>
+    </nav>
+
+</aside>
+
+  <main class="app-main">
+    <header class="app-header">
+      <button type="button" class="mobile-menu-btn" data-sidebar-toggle aria-label="Buka menu">☰</button>
+
+      <div>
+        <span class="muted">Preferensi</span>
+        <h1>Pengaturan ⚙️</h1>
+      </div>
+
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Ubah tema">☾</button>
+  </header>
+
+    <div class="app-content">
+      <section class="settings-layout">
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">AKUN</span>
+              <h2>Akun</h2>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>
+                Status login
+              </strong>
+              <small data-settings-user>Belum login</small>
+            </div>
+
+            <a href="/login.html" class="btn btn-secondary btn-small">Ganti akun</a>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Logout</strong>
+              <small>Keluar dari akun ini.</small>
+            </div>
+
+            <button type="button" class="btn btn-danger btn-small" data-logout>Keluar</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">PROFIL</span>
+
+              <h2>
+                Profil Saya
+              </h2>
+
+              <p class="muted">
+                Kelola informasi profil akun Anda.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <form
+            id="profile-form"
+            class="settings-form"
+          >
+
+
+            <!-- Nama -->
+
+            <div class="form-group">
+
+              <label
+                for="profile-name"
+              >
+                Nama
+              </label>
+
+
+              <input
+                type="text"
+                id="profile-name"
+                name="profile-name"
+                placeholder="Masukkan nama"
+                autocomplete="name"
+                required
+              >
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+              <label
+                for="profile-email"
+              >
+                Email
+              </label>
+
+
+              <input
+                type="email"
+                id="profile-email"
+                name="profile-email"
+                placeholder="Masukkan email"
+                autocomplete="email"
+                required
+              >
+
+            </div>
+
+
+            <!-- Save -->
+
+            <div class="form-actions">
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+              >
+                Simpan Perubahan
+              </button>
+
+            </div>
+
+
+            <!-- Message -->
+
+            <p
+              id="profile-message"
+              class="form-message"
+              aria-live="polite"
+            ></p>
+
+
+          </form>
+
+
+        </div>
+
+
+        <!-- =====================================
+             SECURITY
+        ====================================== -->
+
+        <div class="panel">
+
+
+          <div class="panel-header">
+
+            <div>
+
+              <span class="eyebrow">
+                KEAMANAN
+              </span>
+
+              <h2>
+                Keamanan
+              </h2>
+
+              <p class="muted">
+                Ubah password untuk menjaga
+                keamanan akun Anda.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <form
+            id="password-form"
+            class="settings-form"
+          >
+
+            <div class="form-group">
+
+              <label
+                for="current-password"
+              >
+                Password Saat Ini
+              </label>
+
+
+              <input
+                type="password"
+                id="current-password"
+                name="current-password"
+                placeholder="Masukkan password saat ini"
+                autocomplete="current-password"
+                required
+              >
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="new-password">Password Baru</label>
+
+              <input
+                type="password"
+                id="new-password"
+                name="new-password"
+                placeholder="Masukkan password baru"
+                minlength="6"
+                autocomplete="new-password"
+                required
+              >
+
+              <small class="muted">Password minimal 6 karakter.</small>
+
+            </div>
+
+            <div class="form-group">
+              <label for="confirm-password">Konfirmasi Password</label>
+
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirm-password"
+                placeholder="Ulangi password baru"
+                minlength="6"
+                autocomplete="new-password"
+                required
+              >
+
+            </div>
+
+            <div class="form-group" id="password-otp-group" hidden>
+              <label for="password-otp">Kode OTP dari Gmail</label>
+              <input id="password-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10">
+            </div>
+
+            <div class="form-actions">
+
+              <button type="submit" class="btn btn-primary">Ubah Password</button>
+
+            </div>
+
+            <p id="password-message" class="form-message" aria-live="polite"></p>
+
+          </form>
+
+        </div>
+
+
+<div class="panel">
+  <div class="panel-header">
+    <div>
+      <span class="eyebrow">NOTIFIKASI</span>
+      <h2>Notifikasi</h2>
+      <p class="muted">
+        Atur pengingat dan pemberitahuan aktivitas Anda.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pengingat aktivitas -->
+  <div class="setting-row">
+    <div>
+      <strong>Pengingat aktivitas</strong>
+      <small>
+        Aktifkan pengingat untuk aktivitas yang perlu diselesaikan.
+      </small>
+    </div>
+
+    <label class="switch">
+      <input type="checkbox" id="notify-reminders">
+      <span></span>
+    </label>
+  </div>
+
+  <!-- Aktivitas selesai -->
+  <div class="setting-row">
+    <div>
+      <strong>Aktivitas selesai</strong>
+      <small>
+        Tampilkan pemberitahuan ketika aktivitas selesai.
+      </small>
+    </div>
+
+    <label class="switch">
+      <input type="checkbox" id="notify-completed">
+      <span></span>
+    </label>
+  </div>
+
+  <!-- Ringkasan harian -->
+  <div class="setting-row">
+    <div>
+      <strong>Ringkasan harian</strong>
+      <small>
+        Aktifkan preferensi ringkasan aktivitas setiap hari.
+      </small>
+    </div>
+
+    <label class="switch">
+      <input type="checkbox" id="notify-summary">
+      <span></span>
+    </label>
+  </div>
+
+  <!-- Status penyimpanan -->
+  <div class="setting-row">
+    <div>
+      <strong>Status pengaturan</strong>
+      <small id="notification-status" aria-live="polite">
+        Pengaturan tersimpan.
+      </small>
+    </div>
+
+    <button
+      type="button"
+      class="btn btn-secondary btn-small"
+      id="reset-notifications"
+    >
+      Reset
+    </button>
+  </div>
+</div>
+
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+
+              <span class="eyebrow">
+                TENTANG
+              </span>
+
+              <h2>
+                Tentang FlowSpace
+              </h2>
+
+              <p class="muted">
+                Informasi mengenai aplikasi FlowSpace.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>
+                Versi aplikasi
+              </strong>
+
+              <small>
+                FlowSpace v1.0.0
+              </small>
+
+            </div>
+
+            <span class="muted">
+              2026
+            </span>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>
+                FlowSpace
+              </strong>
+
+              <small>
+                Platform sederhana untuk membantu
+                aktivitas tetap terorganisir.
+              </small>
+
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="/src/settings.ts"></script>
+
+</body>
+
+</html>

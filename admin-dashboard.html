@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — FlowSpace</title>
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="app-page" data-required-role="admin">
+  <aside class="sidebar">
+    <a class="brand" href="/index.html">
+      <span class="brand-icon"><img src="/assets/images/flowspace-logo.svg" alt="FlowSpace"></span>
+        <span>FlowSpace</span>
+      </a>
+    <nav>
+      <a class="sidebar-link active" href="/admin-dashboard.html">▦ Dashboard</a>
+      <a class="sidebar-link" href="/settings.html">⚙ Pengaturan</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="mini-user">
+        <div class="avatar" data-user-avatar>A</div>
+        <div><strong data-user-name>Admin</strong><small data-user-email>admin@example.com</small></div>
+      </div><button class="logout-btn" data-logout>Keluar</button>
+    </div>
+  </aside>
+  <main class="app-main">
+    <header class="app-header"><button class="mobile-menu-btn" data-sidebar-toggle>☰</button>
+      <div><span class="muted">Dashboard Admin</span><h1>Selamat datang, <span data-user-firstname>User</span> 👋</h1></div>
+      <button class="icon-btn" data-theme-toggle>☾</button></header>
+    <div class="app-content">
+      <section class="stats-grid">
+        <div class="stat-card" data-stat="total-users"><span>Total Pengguna</span><strong>–</strong><small>Memuat data...</small></div>
+        <div class="stat-card" data-stat="active-users"><span>Pengguna Aktif</span><strong>–</strong><small>Memuat data...</small></div>
+        <div class="stat-card" data-stat="total-activities"><span>Total Aktivitas</span><strong>–</strong><small>Memuat data...</small></div>
+        <div class="stat-card" data-stat="today-activities"><span>Aktivitas Hari Ini</span><strong>–</strong><small>Memuat data...</small></div>
+      </section>
+      <p id="admin-message" class="form-message" aria-live="polite"></p>
+
+      <section class="panel admin-section">
+        <div class="panel-header"><div><span class="eyebrow">MANAJEMEN PENGGUNA</span><h2>Daftar pengguna</h2></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Pengguna</th><th>Email</th><th>Role</th><th>Status akun</th><th>Aktivitas</th></tr></thead>
+            <tbody id="admin-user-body"></tbody>
+          </table>
+        </div>
+        <p id="admin-user-empty" class="muted" hidden>Belum ada data pengguna.</p>
+      </section>
+
+      <section class="panel admin-section">
+        <div class="panel-header">
+          <div><span class="eyebrow">AKTIVITAS SAYA</span><h2>Aktivitas milik Anda</h2><p class="muted">Anda hanya dapat menambah, mengubah, dan menghapus aktivitas milik akun Anda sendiri.</p></div>
+          <button type="button" class="btn btn-primary btn-small" id="admin-add-activity">+ Tambah aktivitas</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Aktivitas</th><th>Status</th><th>Prioritas</th><th>Tenggat</th><th>Aksi</th></tr></thead>
+            <tbody id="admin-my-body"></tbody>
+          </table>
+        </div>
+        <p id="admin-my-empty" class="muted" hidden>Belum ada aktivitas. Tambahkan aktivitas pertama Anda.</p>
+      </section>
+
+      <section class="panel admin-section">
+        <div class="panel-header">
+          <div><span class="eyebrow">MONITORING AKTIVITAS</span><h2>Aktivitas semua pengguna</h2><p class="muted">Hanya dapat dilihat. Admin tidak mengubah atau menghapus aktivitas pengguna lain.</p></div>
+          <div class="activity-actions">
+            <input id="admin-activity-search" type="search" class="admin-filter" placeholder="Cari pemilik atau judul..." aria-label="Cari aktivitas">
+            <select id="admin-activity-status" class="admin-filter" aria-label="Filter status">
+              <option value="">Semua status</option>
+              <option value="scheduled">Terjadwal</option>
+              <option value="in-progress">Berjalan</option>
+              <option value="completed">Selesai</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap table-scroll">
+          <table>
+            <thead><tr><th>Pemilik</th><th>Aktivitas</th><th>Status</th><th>Prioritas</th><th>Tenggat</th><th>Dibuat</th></tr></thead>
+            <tbody id="admin-activity-body"></tbody>
+          </table>
+        </div>
+        <p id="admin-activity-empty" class="muted" hidden>Belum ada aktivitas dari pengguna.</p>
+      </section>
+
+      <section class="panel admin-section">
+        <div class="panel-header">
+          <div><span class="eyebrow">UNDANGAN ADMIN</span><h2>Buat akun admin baru</h2><p class="muted">Akun admin hanya bisa dibuat lewat undangan email. Undangan berlaku 7 hari dan hanya bisa dipakai sekali.</p></div>
+          </div>
+        <form id="admin-invite-form" class="invite-result">
+          <input type="email" id="admin-invite-email" placeholder="calonadmin@gmail.com" aria-label="Gmail calon admin" required>
+          <button type="submit" class="btn btn-secondary btn-small" id="admin-create-invite">Kirim undangan</button>
+        </form>
+        <p class="form-message" id="admin-invite-message" aria-live="polite"></p>
+      </section>
+
+      <div class="activity-modal" id="admin-activity-modal" hidden>
+        <div class="activity-modal-card" role="dialog" aria-modal="true" aria-labelledby="admin-form-title">
+          <div class="panel-header">
+            <h2 id="admin-form-title">Tambah Aktivitas</h2>
+            <button type="button" class="icon-btn" id="admin-close-modal" aria-label="Tutup">✕</button>
+          </div>
+          <form id="admin-activity-form" class="settings-form">
+            <div class="form-group">
+              <label for="admin-form-title-input">Nama aktivitas</label>
+              <input id="admin-form-title-input" type="text" maxlength="100" placeholder="Contoh: Review laporan mingguan" required>
+            </div>
+            <div class="form-group">
+              <label for="admin-form-description">Deskripsi (opsional)</label>
+              <textarea id="admin-form-description" rows="3" maxlength="300" placeholder="Detail aktivitas..."></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="admin-form-date">Tanggal</label>
+                <input id="admin-form-date" type="date" required>
+              </div>
+              <div class="form-group">
+                <label for="admin-form-status">Status</label>
+                <select id="admin-form-status" required>
+                  <option value="scheduled">Terjadwal</option>
+                  <option value="in-progress">Berjalan</option>
+                  <option value="completed">Selesai</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" id="admin-form-priority-group">
+              <label for="admin-form-priority">Prioritas</label>
+              <select id="admin-form-priority">
+                <option value="low">Rendah</option>
+                <option value="medium" selected>Sedang</option>
+                <option value="high">Tinggi</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="admin-cancel-modal">Batal</button>
+              <button type="submit" class="btn btn-primary" id="admin-form-submit">Simpan Aktivitas</button>
+            </div>
+            <p class="form-message" id="admin-form-message" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/src/admin-dashboard.ts"></script>
+</body>
+</html>

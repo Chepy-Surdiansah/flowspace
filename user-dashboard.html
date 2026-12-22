@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard — FlowSpace</title>
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/theme.css"><link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="app-page" data-required-role="user">
+  <aside class="sidebar">
+    <a class="brand" href="/index.html">
+      <span class="brand-icon"><img src="/assets/images/flowspace-logo.svg" alt="FlowSpace"></span>
+        <span>FlowSpace</span>
+      </a>
+    <nav>
+      <a class="sidebar-link active" href="/user-dashboard.html">▦ Dashboard</a>
+      <a class="sidebar-link" href="/settings.html">⚙ Pengaturan</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-user"><div class="avatar" data-user-avatar>U</div><div><strong data-user-name>User</strong><small data-user-email>user@example.com</small></div></div><button class="logout-btn" data-logout>Keluar</button></div>
+  </aside>
+  <main class="app-main">
+    <header class="app-header"><button class="mobile-menu-btn" data-sidebar-toggle>☰</button><div><span class="muted">Dashboard User</span><h1>Selamat datang, <span data-user-firstname>User</span> 👋</h1></div><button class="icon-btn" data-theme-toggle>☾</button></header>
+    <div class="app-content">
+      <section class="stats-grid"><div class="stat-card"><span>Total Aktivitas</span><strong>24</strong><small>+12% dari minggu lalu</small></div><div class="stat-card"><span>Selesai</span><strong>18</strong><small>75% selesai</small></div><div class="stat-card"><span>Berjalan</span><strong>4</strong><small>Perlu perhatian</small></div><div class="stat-card"><span>Terjadwal</span><strong>2</strong><small>Hari ini</small></div></section>
+      
+<section class="dashboard-grid">
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">AKTIVITAS</span>
+        <h2>Aktivitas terbaru</h2>
+      </div>
+
+      <div class="activity-actions">
+        <button type="button" class="btn btn-primary btn-small"
+          id="add-activity-btn">
+          + Tambah
+        </button>
+
+        <button type="button" class="text-btn" id="view-all-activities">
+          Lihat semua →
+        </button>
+      </div>
+    </div>
+
+    <div id="activity-list" class="activity-list"></div>
+
+    <p id="activity-empty" class="muted" hidden>
+      Belum ada aktivitas. Tambahkan aktivitas pertamamu!
+    </p>
+
+    <p id="activity-message" class="form-message" aria-live="polite"></p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">PROFIL</span>
+        <h2>Profil Anda</h2>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <div class="large-avatar" data-user-avatar>U</div>
+      <h3 data-user-name>User</h3>
+      <p data-user-email>user@example.com</p>
+      <span class="badge info">Akun User</span>
+      <hr>
+      <a class="btn btn-secondary btn-full" href="/settings.html">
+        Pengaturan akun
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FORM TAMBAH AKTIVITAS -->
+<div class="activity-modal" id="activity-modal" hidden>
+  <div class="activity-modal-card" role="dialog"
+    aria-modal="true" aria-labelledby="activity-form-title">
+
+    <div class="panel-header">
+      <h2 id="activity-form-title">Tambah Aktivitas</h2>
+      <button type="button" class="icon-btn"
+        id="close-activity-modal" aria-label="Tutup">✕</button>
+    </div>
+
+    <form id="activity-form" class="settings-form">
+      <div class="form-group">
+        <label for="activity-title">Nama aktivitas</label>
+        <input id="activity-title" name="title" type="text"
+          placeholder="Contoh: Belajar TypeScript" maxlength="100" required>
+      </div>
+
+      <div class="form-group">
+        <label for="activity-description">Deskripsi (opsional)</label>
+        <textarea id="activity-description" name="description"
+          placeholder="Detail aktivitas..." rows="3" maxlength="300"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="activity-date">Tanggal</label>
+        <input id="activity-date" name="date" type="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="activity-status">Status</label>
+        <select id="activity-status" name="status" required>
+          <option value="scheduled">Terjadwal</option>
+          <option value="in-progress">Berjalan</option>
+          <option value="completed">Selesai</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary"
+          id="cancel-activity">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Aktivitas</button>
+      </div>
+
+      <p id="activity-form-message" class="form-message"
+        aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+    </div>
+  </main>
+  <script type="module" src="/src/dashboard.ts"></script>
+</body>
+</html>
