@@ -190,6 +190,28 @@ async function countActivities(sinceIso?: string): Promise<number> {
   return count ?? 0;
 }
 
+function statusButton(user: UserRow): HTMLElement | string {
+  if (user.role !== "user") return "—";
+  const activate = user.status !== "active";
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `btn btn-small ${activate ? "btn-primary" : "btn-secondary"}`;
+  button.textContent = activate ? "Aktifkan" : "Nonaktifkan";
+  button.addEventListener("click", async () => {
+    if (!activate && !window.confirm(`Nonaktifkan akun ${displayName(user)}?`)) return;
+    button.disabled = true;
+    const { error } = await supabase.rpc("set_user_status", { p_user: user.id, p_active: activate });
+    if (error) {
+      console.error("Set user status error:", error);
+      showMessage("Status akun gagal diubah. Pastikan supabase/user-status.sql sudah dijalankan.", true);
+      button.disabled = false;
+      return;
+    }
+    window.location.reload();
+  });
+  return button;
+}
+
 function renderUsers(): void {
   if (!userTableBody) return;
   userTableBody.replaceChildren();
@@ -209,7 +231,8 @@ function renderUsers(): void {
         accountStatusLabels[user.status] ?? user.status,
         accountStatusClasses[user.status] ?? "neutral"
       )),
-      cell(String(counts.get(user.id) ?? 0))
+      cell(String(counts.get(user.id) ?? 0)),
+      cell(statusButton(user))
     );
     userTableBody.append(row);
   });
